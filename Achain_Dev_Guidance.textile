@@ -111,7 +111,7 @@ Output:
 }
 
 释义：
-  "blockchain_id":blockchain的id
+  "blockchain_id": blockchain的id
   "name": blockchain的名称
   "symbol": 资产符号
   "address_prefix": 地址前缀
@@ -131,7 +131,7 @@ Output:
   "long_symbol_asset_reg_fee": 最长资产符号注册费用
   "statistics_enabled": 是否打开统计模式
   "relay_fee": 交易手续费
-  "max_pending_queue_size":pending区队列最大长度
+  "max_pending_queue_size": pending区队列最大长度
   "max_trx_per_second": 最大每秒交易数
   "min_block_fee": 最小每块手续费
 
