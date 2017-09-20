@@ -1,13 +1,18 @@
-JsonRpc的支持:
-	目前支持两种JsonRpc模式，一种是Tcp-JsonRpc模式，另一种是Http-JsonRpc模式。
-如何启动：
-	在Windows系统中，打开命令提示符，进入到Achain钱包的目录下，输入启动命令：
-	Achain-c --rpcuser <usr-name> --rpcpassword <usr_pwd> --rpcport <port> --httpdendpoint <ip_addr> --server --data-dir <data-path>
-	其中，rpcport为启动Tcp-JsonRpc模式，只需输入监听的端口号即可。
-	httpdentpoint为Http-JsonRpc模式，需要配置监听的ip及端口号，并且在启动命令中需要加入--server才可启动rpc监听。
-	示例：启动rpc服务监听，rpcuser为admin，密码为123456，端口号8298为Tcp-JsonRpc监听端口，8299位Http-JsonRpc监听端口，数据保存在d:\config中，启动命令为：
-		Achain-c --rpcuser admin --rpcpassword 123456 --rpcport 8298 --httpdendpoint 127.0.0.1:8299 --server --data-dir d:\config
+JsonRpc的支持
+============
+
+    目前支持两种JsonRpc模式，一种是Tcp-JsonRpc模式，另一种是Http-JsonRpc模式。
+如何启动
+```
+在Windows系统中，打开命令提示符，进入到Achain钱包的目录下，输入启动命令：
+Achain-c --rpcuser <usr-name> --rpcpassword <usr_pwd> --rpcport <port> --httpdendpoint <ip_addr> --server --data-dir <data-path>
+    其中，rpcport为启动Tcp-JsonRpc模式，只需输入监听的端口号即可。
+    httpdentpoint为Http-JsonRpc模式，需要配置监听的ip及端口号，并且在启动命令中需要加入--server才可启动rpc监听。
+示例：启动rpc服务监听，rpcuser为admin，密码为123456，端口号8298为Tcp-JsonRpc监听端口，8299位Http-JsonRpc监听端口，数据保存在d:\config中，启动命令为：
+    Achain-c --rpcuser admin --rpcpassword 123456 --rpcport 8298 --httpdendpoint 127.0.0.1:8299 --server --data-dir d:\config
+```
 RPC交互
+```
 	1.Tcp-JsonRpc交互
 		(1)发起一个TCP连接
 		(2)将RPC请求做为数据流，发送登录(login)的RPC请求，并接收到正确的RPC返回
