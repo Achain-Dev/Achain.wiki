@@ -135,4 +135,215 @@ Output:
   "max_trx_per_second": 最大每秒交易数
   "min_block_fee": 最小每块手续费
 
+9.disk_usage：显示当前数据占用的磁盘空间
+
+Input：
+disk_usage
+
+Output:
+{
+  "blockchain": "25 MiB",
+  "dac_state": "93 MiB",
+  "logs": "18 MiB",
+  "mail_client": null,
+  "mail_server": null,
+  "network_peers": "258 KiB",
+  "wallets": {
+    ".backups": "3 KiB",
+    "abc": "6 MiB"
+  },
+  "total": "142 MiB"
+}
+
+释义：
+"blockchain": chain数据占用空间
+  "dac_state": 本地数据占用空间
+  "logs": 日志占用空间
+  "mail_client": 保留字段
+  "mail_server": 保留字段
+  "network_peers": 网络连接池占用空间
+  "wallets": {
+    ".backups": 备份占用空间
+    "abc": 钱包abc占用空间
+  },
+  "total": 总计占用空间
+
+10.blockchain_is_synced：本地区块链是否已经和网络同步
+
+Input：
+blockchain_is_synced
+
+Output:
+true
+
+11.blockchain_get_block_count：查询当前总共有多少块
+
+Input：
+blockchain_get_block_count
+
+Output:
+103692
+
+12.blockchain_list_active_delegates：以签署区块的顺序传回当前轮的现任受托人信息
+
+Input：
+blockchain_list_active_delegates 0 10
+
+Output:
+   NAME                                                              APPROVAL       PRODUCED MISSED   RELIABILITY   PAY RATE PAY BALANCE         LAST BLOCK  VERSION
+=======================================================================================================================================
+   aab68                                                             0.99042841 %   1047     1        99.90 %       100 %    5,235.05793 ACT     103672
+   aab60                                                             0.99042841 %   1047     1        99.90 %       100 %    5,235.05795 ACT     103673
+   aab42                                                             0.99042841 %   1047     1        99.90 %       100 %    5,235.05795 ACT     103674
+   aab17                                                             0.99232034 %   1049     0        100.00 %      100 %    5,245.05802 ACT     103675
+   aab53                                                             0.99137439 %   1048     1        99.90 %       100 %    5,240.05802 ACT     103676
+   aab48                                                             0.99137437 %   1048     0        100.00 %      100 %    5,240.05794 ACT     103677
+   aab87                                                             0.99137439 %   1048     0        100.00 %      100 %    5,240.05802 ACT     103678
+   aab9                                                              0.99232034 %   1049     0        100.00 %      100 %    5,245.05802 ACT     103679
+   aab56                                                             0.99232034 %   1049     0        100.00 %      100 %    5,245.05803 ACT     103680
+   aab10                                                             0.98948246 %   1046     2        99.81 %       100 %    5,230.05795 ACT     103681
+
+
+
+释义：
+blockchain_list_active_delegates 0 10：0是起始顺序号，10是返回数量
+
+NAME：受托人账户名
+APPROVAL：受托人得票率
+PRODUCED：产块数量
+MISSED：未产块数量
+RELIABILITY：出勤率
+PAY RATE：支付率
+PAY BALANCE：工资
+LAST BLOCK：最近一次产块的块号
+
+13.network_get_info：获取当前网络信息
+
+Input：
+network_get_info
+
+Output:
+{
+  "listening_on": "0.0.0.0:61696",
+  "node_public_key": "031077530dbe775e41ed09079f90cb1a1b36860a8054545e0858dc057631495b45",
+  "node_id": "b142af5aff8903ff52c4f69dff0c7e232186e62d1100ee3059e3c7508a5bef022a",
+  "firewalled": "firewalled"
+}
+
+释义：
+  "listening_on": 客户端监听地址和端口
+  "node_public_key": 节点与节点之间加密通讯使用的公钥
+  "node_id": 节点id，每次启动客户端都会重新生成一个，为了可以多次连接同一个节点
+  "firewalled": 是否在防火墙后面
+
+14.network_get_connection_count：获取当前节点连接数
+
+Input：
+network_get_connection_count
+
+Output:
+2
+
+15.network_get_peer_info：传回每一个已经连接的节点信息
+
+Input：
+network_get_peer_info
+
+Output:
+[{
+    "addr": "47.91.243.208:61696",
+    "addrlocal": "10.23.0.220:61696",
+    "services": "00000001",
+    "lastsend": 1505799451,
+    "lastrecv": 1505799451,
+    "bytessent": 53920,
+    "bytesrecv": 269760,
+    "conntime": "2017-09-19T02:45:08",
+    "pingtime": "",
+    "pingwait": "",
+    "version": "",
+    "subver": "act_client",
+    "inbound": false,
+    "firewall_status": "firewalled",
+    "startingheight": "",
+    "banscore": "",
+    "syncnode": "",
+    "thinkyoung_git_revision_sha": "7e7f255f185ffaf53397084f6ca747674088f176 (same as ours)",
+    "thinkyoung_git_revision_unix_timestamp": "2017-03-04T21:45:57",
+    "thinkyoung_git_revision_age": "28 weeks ago (same as ours)",
+    "fc_git_revision_sha": "0 (same as ours)",
+    "fc_git_revision_unix_timestamp": "1970-01-01T00:00:00",
+    "fc_git_revision_age": "47 years ago (same as ours)",
+    "platform": "win32",
+    "current_head_block_number": 104716,
+    "current_head_block": "21f300dea1622070cf086cd973a04787a20ca29f",
+    "current_head_block_time": "2017-09-19T05:37:30"
+  },{
+    "addr": "47.91.234.145:61696",
+    "addrlocal": "10.23.0.220:61696",
+    "services": "00000001",
+    "lastsend": 1505799445,
+    "lastrecv": 1505799451,
+    "bytessent": 25312,
+    "bytesrecv": 75488,
+    "conntime": "2017-09-19T02:45:08",
+    "pingtime": "",
+    "pingwait": "",
+    "version": "",
+    "subver": "act_client",
+    "inbound": false,
+    "firewall_status": "not_firewalled",
+    "startingheight": "",
+    "banscore": "",
+    "syncnode": "",
+    "thinkyoung_git_revision_sha": "7e7f255f185ffaf53397084f6ca747674088f176 (same as ours)",
+    "thinkyoung_git_revision_unix_timestamp": "2017-03-04T21:45:57",
+    "thinkyoung_git_revision_age": "28 weeks ago (same as ours)",
+    "fc_git_revision_sha": "0 (same as ours)",
+    "fc_git_revision_unix_timestamp": "1970-01-01T00:00:00",
+    "fc_git_revision_age": "47 years ago (same as ours)",
+    "platform": "win32",
+    "current_head_block_number": 104716,
+    "current_head_block": "21f300dea1622070cf086cd973a04787a20ca29f",
+    "current_head_block_time": "2017-09-19T05:37:30"
+  }
+  ……
+]
+
+释义：
+    "addr": 连接的节点ip和端口号
+    "addrlocal": 本地ip和端口号
+    "services": 保留字段
+    "lastsend": 最后一次发送时间
+    "lastrecv": 最后一次接收时间
+    "bytessent": 发送字节数
+    "bytesrecv": 接收字节数
+    "conntime": 连接时间
+    "pingtime": 保留字段
+    "pingwait": 保留字段
+    "version": 版本
+    "subver": 保留字段
+    "inbound": 保留字段
+    "firewall_status": 防火墙状态
+    "startingheight": 保留字段
+    "banscore": 保留字段
+    "syncnode": 保留字段
+    "thinkyoung_git_revision_sha": git版本
+    "thinkyoung_git_revision_unix_timestamp": git时间戳
+    "thinkyoung_git_revision_age": git版本时间长度
+    "fc_git_revision_sha": fc库的版本
+    "fc_git_revision_unix_timestamp": fc库的git时间戳
+    "fc_git_revision_age": fc库的git版本时间长度
+    "platform": 平台
+    "current_head_block_number": 当前块的高度
+    "current_head_block": 当前块的hash
+    "current_head_block_time": 当前块的时间
+
+16.network_add_node：手动添加连接节点
+
+Input：
+network_add_node 47.91.234.145:61696
+
+Output:
+OK
 
