@@ -347,3 +347,283 @@ network_add_node 47.91.234.145:61696
 Output:
 OK
 
+17.validate_address：判断输入的公钥是否合法
+
+Input：
+validate_address ACT6ova1uPKJY4FFqASGNy5FAdUPqtH5Xo8s4kGTjGmHDNYa3Z4ov
+
+Output:
+{
+  "isvalid": true
+}
+
+18.ntp_update_time：更新NTP时间
+
+Input：
+ntp_update_time
+
+Output:
+OK
+
+19.blockchain_get_account：获取链上指定帐号的详细信息
+
+Input：
+blockchain_get_account j
+
+Output:
+Name: j
+Registered: 2017-10-13T06:41:20
+Last Updated: 4 minutes ago
+Owner Key: ACT66ALr6fiAiPV7FTxx4qtB2E1QNhK39kts78Pcu18yxHoPyQJU7
+Active Key History:
+- ACT6ova1uPKJY4FFqASGNy5FAdUPqtH5Xo8s4kGTjGmHDNYa3Z4ov, last used 4 minutes ago
+Not a delegate.
+
+20.blockchain_generate_snapshot：返回当前基础资产分配的快照
+
+Input：
+blockchain_generate_snapshot C:\Users\zgx\Desktop\1.txt
+
+Output:
+OK
+
+21.blockchain_get_balance：获取指定的balance_id下的余额记录
+
+Input：
+blockchain_get_balance ACTLpeEfS8s63FQs8JGPrd4fY5RKA3MHMnJr
+
+Output:
+{
+  "condition": {
+    "asset_id": 0,
+    "slate_id": 0,
+    "type": "withdraw_signature_type",
+    "balance_type": "withdraw_common_type",
+    "data": {
+      "owner": "ACTNpNjVq3DFec93btodYELMtWe5oW3BVryx"
+    }
+  },
+  "balance": 1192608991,
+  "deposit_date": "2017-10-13T01:09:12",
+  "last_update": "2017-10-13T06:34:50",
+  "meta_data": null
+}
+
+释义:
+"condition":金额信息结构体
+"balance"：金额（精度10的5次方）
+"deposit_date"：余额增加的时间
+"last_update"：最近balance更新时间
+"meta_data"：保留字段
+
+22.blockchain_list_key_balances：列出被指定公钥拥有的balance
+
+Input：
+blockchain_list_key_balances ACT66ALr6fiAiPV7FTxx4qtB2E1QNhK39kts78Pcu18yxHoPyQJU7
+
+Output:
+[[
+    "ACT2rDYwBT8PiJJRv8fnGJwF77gbhXD4NMN5",{
+      "condition": {
+        "asset_id": 0,
+        "slate_id": 0,
+        "type": "withdraw_signature_type",
+        "balance_type": "withdraw_common_type",
+        "data": {
+          "owner": "ACTz7Z7bUHEqrB23NkxGGRAvV6SqpzEitWL"
+        }
+      },
+      "balance": 16724000,
+      "deposit_date": "2017-10-12T04:29:17",
+      "last_update": "2017-10-13T06:41:20",
+      "meta_data": null
+    }
+  ]
+]
+
+释义：
+"ACT2rDYwBT8PiJJRv8fnGJwF77gbhXD4NMN5"：balance_id
+"condition"：金额信息结构体
+"balance"：金额（精度10的5次方）
+"deposit_date"：余额增加的时间
+"last_update"：最近balance更新时间
+"meta_data"：保留字段
+
+23.blockchain_list_accounts：传回已注册的帐号名称, 从指定的帐号名称开始, 直到所提供的数量上限结束
+
+Input：
+blockchain_list_accounts ab 5
+
+Output:
+NAME (* delegate)                  KEY                                                             REGISTERED            VOTES FOR      APPROVAL
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+achain                             ACT7SzkpEPVRMXFEEWXJurkMmrAPR5hpTCGGa1Ck1nEGBrkQ33Ckv           2017-09-19T08:10:30   N/A            N/A
+act0                               ACT4zXBbRCFYrJkeUMFYUcpyo1CztdVZ39CGTKeEeCLqRMtgaXUQs           2017-09-19T08:09:50   N/A            N/A
+j                                  ACT6ova1uPKJY4FFqASGNy5FAdUPqtH5Xo8s4kGTjGmHDNYa3Z4ov           2017-10-13T06:41:20   N/A            N/A
+jiangt                             ACT68w5hNEJHrbVAfnTtrTowPbnBWT8mLxN69R1gBC1vsjwcYXqMc           2017-09-21T02:24:50   N/A            N/A
+jiangtao1099140292                 ACT8MEPoQjzsMsYD1WsweEzZFTwDkQcBgGsmWc8PmNN8mUggXhfaR           2017-09-21T02:30:30   N/A            N/A
+
+24.blockchain_list_pending_transactions：传回尚未收录进区块的交易列表信息发送消息
+
+Input：
+blockchain_list_pending_transactions
+
+Output:
+No pending transactions
+
+25.blockchain_get_transaction：获取一笔区块链上转帐的详细信息交易
+
+Input：
+blockchain_get_transaction 3985e45599eed79adf39dd8bffded6f1d55ab40d
+
+Output:
+[
+  "3985e45599eed79adf39dd8bffded6f1d55ab40d",{
+    "trx": {
+      "expiration": "2017-10-13T06:36:52",
+      "alp_account": "",
+      "alp_inport_asset": {
+        "amount": 0,
+        "asset_id": 0
+      },
+      "operations": [{
+          "type": "withdraw_op_type",
+          "data": {
+            "balance_id": "ACTLpeEfS8s63FQs8JGPrd4fY5RKA3MHMnJr",
+            "amount": 101000,
+            "claim_input_data": ""
+          }
+        },{
+          "type": "deposit_op_type",
+          "data": {
+            "amount": 100000,
+            "condition": {
+              "asset_id": 0,
+              "slate_id": 0,
+              "type": "withdraw_signature_type",
+              "balance_type": "withdraw_common_type",
+              "data": {
+                "owner": "ACTFwaNoEd3c1iKieGHAwSrXMAYbprGn1NJu"
+              }
+            }
+          }
+        }
+      ],
+      "result_trx_type": "origin_transaction",
+      "result_trx_id": "0000000000000000000000000000000000000000",
+      "signatures": [
+        "1f2b2df7c7a82c722829c495129f20b8c14cff5dabb49c003563887a84ab70a5e404599c7122dc8c109b50015285da017c941c1350d09caf6edfa1749b794a455c"
+      ]
+    },
+    "signed_keys": [],
+    "deposits": [[
+        0,
+        100000
+      ]
+    ],
+    "withdraws": [[
+        0,
+        101000
+      ]
+    ],
+    "yield": [],
+    "deltas": [[
+        0,[[
+            0,
+            -101000
+          ]
+        ]
+      ],[
+        1,[[
+            0,
+            100000
+          ]
+        ]
+      ]
+    ],
+    "required_fees": {
+      "amount": 0,
+      "asset_id": 0
+    },
+    "alt_fees_paid": {
+      "amount": 0,
+      "asset_id": 0
+    },
+    "balance": [[
+        0,
+        1000
+      ]
+    ],
+    "delegate_vote_deltas": [],
+    "imessage_length": 0,
+    "skipexec": true,
+    "chain_location": {
+      "block_num": 299218,
+      "trx_num": 0
+    }
+  }
+]
+
+26.blockchain_list_delegates：查询指定范围代理的详细信息
+
+Input：
+blockchain_list_delegates 0 5
+
+Output:
+ID    NAME (* next in line)                                             APPROVAL       PRODUCED MISSED   RELIABILITY   PAY RATE PAY BALANCE         LAST BLOCK  VERSION
+==========================================================================================================================================
+25    aab24                                                             1.01002618 %   3036     130      95.89 %       100 %    15,247.50668 ACT    299884
+60    aab59                                                             1.01002576 %   3036     129      95.92 %       100 %    15,247.50038 ACT    299842
+10    aab9                                                              1.01002234 %   3036     130      95.89 %       100 %    15,247.44876 ACT    299852
+15    aab14                                                             1.01002037 %   3036     130      95.89 %       100 %    15,247.41894 ACT    299849
+72    aab71                                                             1.01001905 %   3036     131      95.86 %       100 %    15,247.39907 ACT    299897
+
+27.blockchain_list_blocks：返回指定范围区块的详细信息
+
+Input：
+blockchain_list_blocks 50 3
+
+Output:
+HEIGHT  TIMESTAMP           SIGNING DELEGATE                # TXS   SIZE    LATENCY PROCESSING TIME  RANDOM SEED
+=============================================================================================================================================
+50      2017-09-07T02:45:40 aab85                                                             0       166     0       0                0000000000000000000000000000000000000000
+49      2017-09-07T02:45:30 aab84                                                             0       166     0       0                0000000000000000000000000000000000000000
+48      2017-09-07T02:45:20 aab83                                                             0       166     0       0                0000000000000000000000000000000000000000
+
+28.blockchain_get_block_signee：查询指定区块的签名代理是谁
+
+Input：
+blockchain_get_block_signee 589
+
+Output:
+"aab67"
+
+29.network_list_potential_peers：获取潜在连接点列表
+
+Input：
+network_list_potential_peers
+
+Output:
+                 ENDPOINT                LAST SEEN     LAST CONNECT ATTEMPT   SUCCESSFUL CONNECT ATTEMPTS       FAILED CONNECT ATTEMPTS        LAST CONNECTION DISPOSITION                    LAST ERROR
+      47.91.243.208:61696      2017-10-13T08:39:46      2017-10-13T03:01:17                            27                            14 last_connection_handshaking_failed0 exception: unspecified
+Terminating handshaking connection due to inactivity of 10 seconds.  Negotiating status: connecting, bytes sent: 0, bytes received: 0
+    {"peer":"47.91.243.208:61696","timeout":10,"status":"connecting","sent":0,"received":0}
+    p2p  Node.cpp:1320 thinkyoung::net::detail::NodeImpl::terminate_inactive_connections_loop
+      47.91.234.145:61696      2017-10-13T08:39:46      2017-10-13T03:00:47                            23                            12          last_connection_succeeded0 exception: unspecified
+Terminating handshaking connection due to inactivity of 10 seconds.  Negotiating status: connecting, bytes sent: 0, bytes received: 0
+    {"peer":"47.91.234.145:61696","timeout":10,"status":"connecting","sent":0,"received":0}
+    p2p  Node.cpp:1320 thinkyoung::net::detail::NodeImpl::terminate_inactive_connections_loop
+
+30.network_get_upnp_info：查询UPNP基本信息
+
+Input：
+network_get_upnp_info
+
+Output:
+{
+  "upnp_enabled": true,
+  "external_ip": "0.0.0.0",
+  "mapped_port": "0"
+}
+
+
